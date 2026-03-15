@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Aegis AI - Shadow AI Monitoring",
+  "version": "1.0.0",
+  "description": "Enterprise AI Governance platform. Prevents sensitive data leakage to AI tools via real-time prompt interception.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "css": ["styles/modal.css"],
+      "js": [
+        "content/detector.js",
+        "content/ui-components.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Aegis AI Status"
+  }
+}

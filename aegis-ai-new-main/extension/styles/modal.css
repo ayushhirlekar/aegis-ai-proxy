@@ -1,0 +1,375 @@
+/* ==============================================================
+   Aegis AI — Modal & Extension Styles (Phase 2 Redesign)
+   Modern, dark enterprise aesthetic with glassmorphism accents.
+   Google Font: Inter loaded via @import for premium typography.
+   ============================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ── CSS Variables ──────────────────────────────────────────── */
+:root {
+  --aegis-bg:              #0f1117;
+  --aegis-surface:         #161b27;
+  --aegis-surface-2:       #1e2435;
+  --aegis-border:          #2a3148;
+  --aegis-border-glow:     rgba(99, 120, 255, 0.3);
+
+  --aegis-text:            #f0f4ff;
+  --aegis-text-muted:      #8892b0;
+  --aegis-text-dim:        #4a5580;
+
+  --aegis-primary:         #6378ff;
+  --aegis-primary-hover:   #7a8fff;
+  --aegis-primary-glow:    rgba(99, 120, 255, 0.2);
+
+  --aegis-success:         #22d3a5;
+  --aegis-success-bg:      rgba(34, 211, 165, 0.1);
+  --aegis-success-border:  rgba(34, 211, 165, 0.3);
+
+  --aegis-warning:         #f59e0b;
+  --aegis-warning-bg:      rgba(245, 158, 11, 0.1);
+  --aegis-warning-border:  rgba(245, 158, 11, 0.3);
+
+  --aegis-danger:          #ef4444;
+  --aegis-danger-bg:       rgba(239, 68, 68, 0.1);
+  --aegis-danger-border:   rgba(239, 68, 68, 0.3);
+
+  --aegis-critical:        #ff2d55;
+  --aegis-critical-bg:     rgba(255, 45, 85, 0.12);
+  --aegis-critical-border: rgba(255, 45, 85, 0.4);
+
+  --aegis-overlay:         rgba(0, 0, 0, 0.7);
+  --aegis-font:            "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --aegis-radius:          14px;
+  --aegis-radius-sm:       8px;
+  --aegis-shadow:          0 24px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ── Overlay Backdrop ───────────────────────────────────────── */
+.aegis-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--aegis-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2147483647; /* Max z-index */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--aegis-font);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ── Modal Container ────────────────────────────────────────── */
+.aegis-modal {
+  background: var(--aegis-surface);
+  width: 100%;
+  max-width: 600px;
+  border-radius: var(--aegis-radius);
+  border: 1px solid var(--aegis-border);
+  box-shadow: var(--aegis-shadow);
+  overflow: hidden;
+  animation: aegis-scale-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes aegis-scale-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.aegis-header {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--aegis-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.aegis-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.aegis-header.risk-critical { background: var(--aegis-critical-bg); border-bottom-color: var(--aegis-critical-border); }
+.aegis-header.risk-high     { background: var(--aegis-danger-bg);   border-bottom-color: var(--aegis-danger-border);   }
+.aegis-header.risk-medium   { background: var(--aegis-warning-bg);  border-bottom-color: var(--aegis-warning-border);  }
+
+.aegis-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aegis-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--aegis-primary), #4a5aff);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(99,120,255,0.3);
+}
+
+.aegis-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--aegis-text);
+  letter-spacing: -0.2px;
+}
+
+.aegis-header-subtitle {
+  font-size: 12px;
+  color: var(--aegis-text-muted);
+  margin-top: 1px;
+}
+
+/* ── Risk Chip ──────────────────────────────────────────────── */
+.aegis-risk-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.aegis-risk-chip.risk-critical { background: var(--aegis-critical-bg); border-color: var(--aegis-critical-border); }
+.aegis-risk-chip.risk-high     { background: var(--aegis-danger-bg);   border-color: var(--aegis-danger-border);   }
+.aegis-risk-chip.risk-medium   { background: var(--aegis-warning-bg);  border-color: var(--aegis-warning-border);  }
+
+.aegis-risk-score {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+.risk-critical .aegis-risk-score { color: var(--aegis-critical); }
+.risk-high     .aegis-risk-score { color: var(--aegis-danger);   }
+.risk-medium   .aegis-risk-score { color: var(--aegis-warning);  }
+
+.aegis-risk-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+.risk-critical .aegis-risk-label { color: var(--aegis-critical); }
+.risk-high     .aegis-risk-label { color: var(--aegis-danger);   }
+.risk-medium   .aegis-risk-label { color: var(--aegis-warning);  }
+
+/* ── Body ───────────────────────────────────────────────────── */
+.aegis-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aegis-description {
+  font-size: 13.5px;
+  color: var(--aegis-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.aegis-description strong {
+  color: var(--aegis-text);
+  font-weight: 600;
+}
+
+/* ── Detection Chips ────────────────────────────────────────── */
+.aegis-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aegis-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--aegis-surface-2);
+  border: 1px solid var(--aegis-border);
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.aegis-chip-type {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--aegis-primary);
+  background: var(--aegis-primary-glow);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.aegis-chip-value {
+  color: var(--aegis-text-muted);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 11px;
+}
+
+/* ── Diff Panes ─────────────────────────────────────────────── */
+.aegis-diff-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aegis-diff-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aegis-diff-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aegis-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aegis-diff-warn { color: var(--aegis-danger);  margin-left: auto; font-weight: 500; }
+.aegis-diff-safe { color: var(--aegis-success); margin-left: auto; font-weight: 500; }
+
+.aegis-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot-danger  { background: var(--aegis-danger);  }
+.dot-success { background: var(--aegis-success); }
+
+.aegis-diff-content {
+  background: var(--aegis-bg);
+  border: 1px solid var(--aegis-border);
+  border-left: 3px solid;
+  padding: 12px 14px;
+  border-radius: var(--aegis-radius-sm);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--aegis-text-muted);
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--aegis-font);
+}
+
+.aegis-diff-content.original { border-left-color: var(--aegis-danger);  }
+.aegis-diff-content.masked   { border-left-color: var(--aegis-success); }
+
+/* Scrollbar styling */
+.aegis-diff-content::-webkit-scrollbar { width: 4px; }
+.aegis-diff-content::-webkit-scrollbar-track { background: transparent; }
+.aegis-diff-content::-webkit-scrollbar-thumb { background: var(--aegis-border); border-radius: 4px; }
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.aegis-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--aegis-border);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  background: var(--aegis-bg);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.aegis-btn {
+  padding: 8px 16px;
+  border-radius: var(--aegis-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: var(--aegis-font);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.aegis-btn-ghost {
+  background: transparent;
+  color: var(--aegis-text-muted);
+  border: 1px solid var(--aegis-border);
+}
+.aegis-btn-ghost:hover {
+  background: var(--aegis-surface-2);
+  color: var(--aegis-text);
+}
+
+.aegis-btn-danger {
+  background: transparent;
+  color: var(--aegis-danger);
+  border: 1px solid var(--aegis-danger-border);
+}
+.aegis-btn-danger:hover {
+  background: var(--aegis-danger-bg);
+}
+
+.aegis-btn-primary {
+  background: var(--aegis-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 120, 255, 0.35);
+}
+.aegis-btn-primary:hover {
+  background: var(--aegis-primary-hover);
+  box-shadow: 0 4px 16px rgba(99, 120, 255, 0.5);
+  transform: translateY(-1px);
+}
+.aegis-btn-primary:active { transform: translateY(0); }
+
+/* ── Loading Spinner ────────────────────────────────────────── */
+.aegis-loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  background: var(--aegis-surface);
+  border-radius: var(--aegis-radius);
+  border: 1px solid var(--aegis-border);
+  box-shadow: var(--aegis-shadow);
+}
+
+.aegis-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--aegis-border);
+  border-top-color: var(--aegis-primary);
+  border-radius: 50%;
+  animation: aegis-spin 0.8s linear infinite;
+}
+
+@keyframes aegis-spin {
+  to { transform: rotate(360deg); }
+}
+
+.aegis-loader-text {
+  font-size: 13px;
+  color: var(--aegis-text-muted);
+  font-family: var(--aegis-font);
+  margin: 0;
+  font-weight: 500;
+}

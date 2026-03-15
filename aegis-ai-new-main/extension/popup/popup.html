@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root">
+
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="popup-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L3 7V12C3 16.55 6.84 20.74 12 22C17.16 20.74 21 16.55 21 12V7L12 2Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="popup-brand">
+        <span class="popup-brand-name">Aegis AI</span>
+        <span class="popup-brand-sub">Shadow AI Monitoring</span>
+      </div>
+      <div class="popup-status" id="status-indicator">
+        <span class="status-dot active" id="status-dot"></span>
+        <span class="status-text" id="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="popup-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-scanned">0</div>
+        <div class="stat-label">Scanned</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-value" id="stat-masked">0</div>
+        <div class="stat-label">Masked</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-value" id="stat-blocked">0</div>
+        <div class="stat-label">Blocked</div>
+      </div>
+    </div>
+
+    <!-- Info Row -->
+    <div class="popup-info">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span>Monitoring ChatGPT prompts in real-time</span>
+    </div>
+
+    <!-- Footer Links -->
+    <footer class="popup-footer">
+      <button class="popup-link" id="btn-dashboard">Open Dashboard</button>
+      <button class="popup-link danger" id="btn-reset">Reset Stats</button>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
